@@ -121,11 +121,10 @@ class BTT_Touch_Support(
                 self.serial_port_nr
             )
         else:
-            gcode1 = "M118 P{} A1 action:notification Time Left {:02.0f}h{:02.0f}m{:02.0f}s".format(
-                self.serial_port_nr,
-                time_left / 60,
-                time_left % 60,
-                self._progress.time_left_s % 60,
+            hours, remainder = divmod(int(self._progress.time_left_s), 3600)
+            minutes, seconds = divmod(remainder, 60)
+            gcode1 = "M118 P{} A1 action:notification Time Left {:02d}h{:02d}m{:02d}s".format(
+                self.serial_port_nr, hours, minutes, seconds
             )
 
         gcode2 = "M118 P{} A1 action:notification Data Left {:.0f}/100".format(

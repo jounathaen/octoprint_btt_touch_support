@@ -163,7 +163,7 @@ class BTT_Touch_Support(
                 # version check: github repository
                 type="github_release",
                 user="jounathaen",
-                repo="OctoPrint-BTT_Touch_Support",
+                repo="octoprint_btt_touch_support",
                 current=self._plugin_version,
                 # update method: pip
                 pip="https://github.com/jounathaen/octoprint_btt_touch_support/archive/{target_version}.zip",
